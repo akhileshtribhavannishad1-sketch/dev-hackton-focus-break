@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FOCUS//BREAK — One Day</title>
+<meta name="description" content="A cozy-neon 3D student bedroom simulation about digital distraction. Finish daily tasks, manage focus and energy, handle notifications, and unlock 5 endings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<div id="vignette"></div>
+
+<div id="hud" class="glass">
+  <div class="hud-head">
+    <span class="clock-big" id="h-clock">07:00</span>
+    <span class="phase-pill" id="h-phase">MORNING</span>
+  </div>
+  <div id="h-bars"></div>
+  <div class="hud-badges" id="h-badges"></div>
+</div>
+
+<div id="toolbar" class="glass">
+  <button class="icon-pill" id="btn-snd" title="Toggle Sound (M)">🔊 SFX</button>
+  <button class="icon-pill" id="btn-lofi" title="Toggle Lo-Fi Ambient Rain">🎵 Lo-Fi</button>
+  <button class="icon-pill" id="btn-pause" title="Pause (P)">⏸ Pause</button>
+  <a class="icon-pill city" href="city.html?from=bedroom">⚡ Distraction City →</a>
+</div>
+
+<div id="tasks" class="glass">
+  <div class="tasks-head">
+    <h3>Today's Tasks</h3>
+    <span class="tasks-count" id="t-count">0/10</span>
+  </div>
+  <div id="task-list"></div>
+</div>
+
+<div id="tip-wrap">
+  <div id="tip"></div>
+  <div id="hint-line">WASD / Arrows move · Shift run · Step through glowing door to enter the city · E interact · P pause</div>
+</div>
+
+<div id="floats"></div>
+<div id="phone-alert"></div>
+<div id="panel" class="glass"></div>
+
+<div id="pad">
+  <div class="cluster">
+    <button data-k="KeyA">◀</button>
+    <button data-k="KeyW">▲</button>
+    <button data-k="KeyS">▼</button>
+    <button data-k="KeyD">▶</button>
+  </div>
+  <div class="cluster">
+    <button class="act-e" data-k="KeyE">E</button>
+  </div>
+</div>
+
+<!-- Title Screen -->
+<section id="screen-title" class="overlay">
+  <div class="hero-card">
+    <p class="eyebrow">Interactive 3D Student Simulation</p>
+    <h1 class="hero-title">FOCUS//BREAK</h1>
+    <div class="hero-sub">One Day — Protect Your Attention</div>
+    <p class="hero-desc">Step inside your neon-lit bedroom from <b>07:00 to Midnight</b>. Finish 10 study &amp; wellness goals, resist vibrating phone alerts, conquer the Focus Blitz quiz, and unlock all 5 endings. Walk through the glowing bedroom door to visit Distraction City.</p>
+    <div class="hero-pills">
+      <span class="hero-pill">🎯 10 Daily Tasks</span>
+      <span class="hero-pill">🧠 Focus Blitz Quiz</span>
+      <span class="hero-pill">📱 Live Phone Alerts</span>
+      <span class="hero-pill" id="endings-pill">🏆 0/5 Endings</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-start">▶ Start Your Day</button>
+      <a class="btn btn-secondary" href="city.html?from=bedroom">⚡ Play Distraction City</a>
+      <button class="btn btn-ghost" id="btn-controls">Controls</button>
+    </div>
+  </div>
+</section>
+
+<!-- Controls Screen -->
+<section id="screen-controls" class="overlay hidden">
+  <div class="hero-card">
+    <p class="eyebrow">How to play</p>
+    <h2 style="margin:0 0 6px;font:700 28px/1.1 var(--disp)">Controls &amp; Tips</h2>
+    <div class="ctrl-grid">
+      <div class="ctrl-item"><kbd>WASD / Arrows</kbd> Walk around</div>
+      <div class="ctrl-item"><kbd>Walk to the door</kbd> Enter Distraction City</div>
+      <div class="ctrl-item"><kbd>Shift</kbd> Jog faster</div>
+      <div class="ctrl-item"><kbd>E</kbd> Interact / Stop task</div>
+      <div class="ctrl-item"><kbd>1 / 2 / 3</kbd> Quick choice / Quiz</div>
+      <div class="ctrl-item"><kbd>Mouse Drag</kbd> Orbit camera</div>
+      <div class="ctrl-item"><kbd>Scroll</kbd> Zoom in / out</div>
+      <div class="ctrl-item"><kbd>M</kbd> Mute / Unmute</div>
+      <div class="ctrl-item"><kbd>P / Esc</kbd> Pause / Close menu</div>
+    </div>
+    <div class="end-tip">💡 <b>Tip:</b> Silence your phone at the desk to block distracting alerts for 2 hours, and keep your energy above 25% by drinking water and taking short window breaks!</div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-ctrl-play">▶ Start Playing</button>
+      <button class="btn btn-ghost" id="btn-ctrl-back">Back</button>
+    </div>
+  </div>
+</section>
+
+<!-- Pause Screen -->
+<section id="screen-pause" class="overlay hidden">
+  <div class="hero-card" style="width:min(400px,92vw);text-align:center">
+    <p class="eyebrow" style="justify-content:center">Paused</p>
+    <h2 style="margin:0 0 18px;font:700 30px/1 var(--disp)">Take a breath.</h2>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn btn-primary" id="btn-resume">▶ Resume</button>
+      <button class="btn btn-ghost" id="btn-restart">↻ Restart Day</button>
+      <a class="btn btn-secondary" href="city.html?from=bedroom">⚡ Distraction City</a>
+    </div>
+  </div>
+</section>
+
+<!-- Ending Screen -->
+<section id="screen-end" class="overlay hidden">
+  <div class="hero-card" id="end-card"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/GammaCorrectionShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="index.js"></script>
+</body>
+</html>
